@@ -1,0 +1,55 @@
+#root {
+  /* max-width: 1280px; */
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+
+
+.login-form {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  height: 100vh;
+}
+
+.login-left {
+  background-color: black;
+  color: white;
+  height: 100vh;  /* match grid height */
+  padding: 2rem;
+}
+
+.login-form form {
+  background-color: aqua;
+  height: 100vh;     /* prevent stretching issue */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* center form vertically */
+  align-content: center;
+  align-items: center;
+}
+.form-group{ 
+  margin-bottom: 2rem;
+  width: 50%;
+  align-items: center;
+  align-content: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+.form-groups{
+  margin-bottom: 1.2rem;
+}
+
+.filters-container { 
+  
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  row-gap: 10px;
+  column-gap: 20px
+
+}
