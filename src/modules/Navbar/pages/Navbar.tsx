@@ -4,11 +4,12 @@ import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import { NavLink, useNavigate } from "react-router";
+import { Role } from "../../../helpers/constants";
 
 export default function Navbar({ role }: any) {
   const navigate = useNavigate();
   const onLogOut = () => {
-    if (role === "admin") {
+    if (role === Role.ADMIN) {
       localStorage.removeItem("ledger-admin");
       return navigate("/admin-login");
     } else {
@@ -27,10 +28,12 @@ export default function Navbar({ role }: any) {
       >
         <Toolbar>
           <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-            Ledger App
+            <NavLink to={role === Role.ADMIN ? "/admin/analytics" : "/"}>
+              Ledger App
+            </NavLink>
           </Typography>
 
-          {role === "admin" && (
+          {role === Role.ADMIN && (
             <NavLink to="/admin/dashboard"> Transactions </NavLink>
           )}
           <Button color="inherit" onClick={() => onLogOut()}>

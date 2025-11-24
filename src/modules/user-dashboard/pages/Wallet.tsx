@@ -13,6 +13,7 @@ import TopUp from "../modals/TopUp";
 import WithdrawModal from "../modals/WithdrawModal";
 import TransferModal from "../modals/TransferModal";
 import { useNavigate } from "react-router";
+import handleAlert from "../../../common/Alerts/handleAlert";
 
 interface WalletI {
   id: number | null;
@@ -60,9 +61,16 @@ function Wallet() {
         amount,
         crypto.randomUUID()
       );
-      if (res.status === 201) getWallet();
+      if (res.status === 201) {
+        getWallet();
+        handleAlert({ message: res.data.message, iconType: "success" });
+      }
     } catch (err) {
       console.log(err);
+      handleAlert({
+        message: err?.response?.data?.message,
+        iconType: "error",
+      });
     } finally {
       setLoading(false);
     }
@@ -76,10 +84,15 @@ function Wallet() {
         const res = await withdraw(selectedWallet, amount, crypto.randomUUID());
         if (res.status === 201) {
           getWallet();
+          handleAlert({ message: res.data.message, iconType: "success" });
         }
       }
     } catch (err) {
       console.log(err);
+      handleAlert({
+        message: err?.response?.data?.message,
+        iconType: "error",
+      });
     } finally {
       setLoading(false);
     }
@@ -102,11 +115,6 @@ function Wallet() {
         username,
       });
       const res = await transfer(
-        //       id: number,
-        // amount: number,
-        // idempotencyKey: string,
-        // currency: string,
-        // username: string
         selectedWallet,
         amount,
         crypto.randomUUID(),
@@ -115,9 +123,14 @@ function Wallet() {
       );
       if (res.status === 201) {
         getWallet();
+        handleAlert({ message: res.data.message, iconType: "success" });
       }
     } catch (err) {
       console.log(err);
+      handleAlert({
+        message: error?.response?.data?.message,
+        iconType: "error",
+      });
     } finally {
       setLoading(false);
     }

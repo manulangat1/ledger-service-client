@@ -3,6 +3,7 @@ import { fetchAnalytics, addUser } from "../_redux";
 import { Box, Card, Grid, Typography, TextField, Button } from "@mui/material";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import handleAlert from "../../../common/Alerts/handleAlert";
 
 function Analytics() {
   const [data, setData] = useState({
@@ -59,11 +60,17 @@ function Analytics() {
       try {
         const res = await addUser(values);
         if (res.status === 201) {
+          console.log(res.data.data);
           resetForm();
           loadAnalytics();
+          handleAlert({ message: res.data.message, iconType: "success" });
         }
       } catch (error) {
         console.log(error);
+        handleAlert({
+          message: error?.response?.data?.message,
+          iconType: "error",
+        });
       }
     },
   });
