@@ -19,6 +19,7 @@ import {
   walletTransactionStatus,
 } from "../../../helpers/constants";
 import { useParams } from "react-router";
+import handleAlert from "../../../common/Alerts/handleAlert";
 
 const tableHeaders = [
   "Transaction ID",
@@ -65,11 +66,16 @@ function UserDashboard() {
         if (res.status === 200) {
           setTransactions(res.data.data);
           setLoadingData(false);
+          handleAlert({ message: res.data.message, iconType: "success" });
         }
       }
     } catch (error: any) {
       console.log(error);
       setLoadingData(false);
+      handleAlert({
+        message: error?.response?.data?.message,
+        iconType: "error",
+      });
     }
   };
 
@@ -79,6 +85,7 @@ function UserDashboard() {
       const res = await fetchTransactions(walletId);
       if (res.status === 200) {
         setTransactions(res.data.data);
+        handleAlert({ message: res.data.message, iconType: "success" });
         window.scrollTo({ behavior: "smooth", top: 0 });
       }
     } catch (err: unknown) {
@@ -86,6 +93,10 @@ function UserDashboard() {
       setErrorMessage(
         error?.response?.data?.message || "Unable to load transactions"
       );
+      handleAlert({
+        message: error?.response?.data?.message,
+        iconType: "error",
+      });
     } finally {
       setLoading(false);
     }

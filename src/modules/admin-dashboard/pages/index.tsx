@@ -23,6 +23,7 @@ import {
   fetchAdminTransactions,
   searchAdminWalletTransaction,
 } from "../_redux";
+import handleAlert from "../../../common/Alerts/handleAlert";
 
 const tableHeaders = [
   "Transaction ID",
@@ -71,6 +72,7 @@ function AdminDashboard() {
         if (res.status === 200) {
           setTransactions(res.data.data);
           setLoadingData(false);
+          handleAlert({ message: res.data.message, iconType: "success" });
         }
       }
     } catch (error) {
@@ -87,6 +89,7 @@ function AdminDashboard() {
       if (res.status === 200) {
         setTransactions(res.data.data);
         window.scrollTo({ behavior: "smooth", top: 0 });
+        handleAlert({ message: res.data.message, iconType: "success" });
       }
     } catch (err) {
       setErrorMessage(

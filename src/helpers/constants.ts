@@ -17,3 +17,8 @@ export const walletTransactionSource = [
   { id: 3, value: "WITHDRAW" },
   { id: 4, value: "TRANSFER" },
 ];
+
+export const Role = {
+  ADMIN: "ADMIN",
+  USER: "USER",
+} as const;
